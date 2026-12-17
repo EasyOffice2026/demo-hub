@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Bot,
   Briefcase,
@@ -172,6 +172,8 @@ export default function App() {
   const [showPass, setShowPass] = useState(false);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [selected, setSelected] = useState<Product | null>(null);
+  const modalRef = useRef<HTMLDivElement | null>(null);
+  const triggerRef = useRef<HTMLElement | null>(null);
 
   const t = UI[lang];
 
@@ -181,12 +183,52 @@ export default function App() {
   }, [lang]);
 
   useEffect(() => {
+    if (!selected) return;
+    triggerRef.current = document.activeElement as HTMLElement | null;
+    const dialog = modalRef.current;
+    const getFocusable = () =>
+      dialog
+        ? Array.from(
+            dialog.querySelectorAll<HTMLElement>(
+              'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+            )
+          )
+        : [];
+
+    const initial = getFocusable()[0] ?? dialog;
+    initial?.focus();
+
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setSelected(null);
+      if (e.key === 'Escape') {
+        setSelected(null);
+        return;
+      }
+      if (e.key === 'Tab') {
+        const focusables = getFocusable();
+        if (focusables.length === 0) {
+          e.preventDefault();
+          return;
+        }
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey) {
+          if (document.activeElement === first || !dialog?.contains(document.activeElement)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else if (document.activeElement === last || !dialog?.contains(document.activeElement)) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
+
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, []);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      triggerRef.current?.focus();
+    };
+  }, [selected]);
 
   const copyText = async (text: string, key: string) => {
     try {
@@ -616,7 +658,12 @@ export default function App() {
           onClick={() => setSelected(null)}
         >
           <div
-            className="flex max-h-[calc(100vh-2rem)] w-full max-w-xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
+            ref={modalRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="details-modal-title"
+            tabIndex={-1}
+            className="flex max-h-[calc(100vh-2rem)] w-full max-w-xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl focus:outline-none"
             onClick={(e) => e.stopPropagation()}
           >
             <div className={`h-2 w-full shrink-0 bg-gradient-to-r ${selected.accent}`} />
@@ -624,7 +671,10 @@ export default function App() {
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <StatusBadge status={selected.status} lang={lang} />
-                  <h3 className="mt-2.5 text-xl font-extrabold text-slate-900">
+                  <h3
+                    id="details-modal-title"
+                    className="mt-2.5 text-xl font-extrabold text-slate-900"
+                  >
                     {lang === 'en' ? selected.nameEn : selected.nameAr}
                   </h3>
                   <p className="mt-0.5 text-sm font-medium text-blue-700">
