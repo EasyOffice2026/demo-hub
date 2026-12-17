@@ -65,7 +65,7 @@ const UI = {
     heroSub:
       'Interactive live demos built for Kuwait & GCC businesses — ERP, POS, HRM, CRM, Inventory, Delivery Fleet, Online Ordering, and AI Agents.',
     credTitle: 'Unified Demo Credentials',
-    credSubtitle: 'Works across all Live Demo systems below',
+    credSubtitle: 'Works across Live Demos (Delivery Fleet uses username: demo)',
     emailLabel: 'Email / Username',
     passLabel: 'Password',
     copy: 'Copy',
@@ -101,7 +101,7 @@ const UI = {
     heroSub:
       'عروض تجريبية حية مصممة للشركات في الكويت والخليج — المحاسبة، نقاط البيع، الموارد البشرية، العملاء، المخزون، التوصيل، والذكاء الاصطناعي.',
     credTitle: 'بيانات الدخول الموحدة للعرض التجريبي',
-    credSubtitle: 'تعمل على جميع الأنظمة التجريبية الحية أدناه',
+    credSubtitle: 'تعمل على العروض الحية (نظام التوصيل يستخدم اسم المستخدم: demo)',
     emailLabel: 'البريد / اسم المستخدم',
     passLabel: 'كلمة المرور',
     copy: 'نسخ',
@@ -296,7 +296,7 @@ export default function App() {
               type="button"
               onClick={() =>
                 copyText(
-                  `Email: ${UNIFIED_DEMO.email}\nPassword: ${UNIFIED_DEMO.password}`,
+                  `Email: ${UNIFIED_DEMO.email} (Delivery Fleet username: demo)\nPassword: ${UNIFIED_DEMO.password}`,
                   'nav-both'
                 )
               }
