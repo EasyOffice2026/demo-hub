@@ -612,15 +612,15 @@ export default function App() {
       {/* Product Details Modal */}
       {selected && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-950/60 p-4 backdrop-blur-xs"
           onClick={() => setSelected(null)}
         >
           <div
-            className="w-full max-w-xl overflow-hidden rounded-2xl bg-white shadow-2xl"
+            className="flex max-h-[calc(100vh-2rem)] w-full max-w-xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className={`h-2 w-full bg-gradient-to-r ${selected.accent}`} />
-            <div className="p-6">
+            <div className={`h-2 w-full shrink-0 bg-gradient-to-r ${selected.accent}`} />
+            <div className="overflow-y-auto p-6">
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <StatusBadge status={selected.status} lang={lang} />
