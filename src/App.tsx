@@ -71,6 +71,9 @@ const UI = {
     copy: 'Copy',
     copied: 'Copied',
     copyBoth: 'Copy Login',
+    closeModal: 'Close details',
+    copyUserLabel: 'Copy demo username',
+    copyPassLabel: 'Copy demo password',
     statTotal: 'Total Products',
     statLive: 'Unified Login Demos',
     statPublic: 'Public Showcases',
@@ -107,6 +110,9 @@ const UI = {
     copy: 'نسخ',
     copied: 'تم النسخ',
     copyBoth: 'نسخ البيانات',
+    closeModal: 'إغلاق التفاصيل',
+    copyUserLabel: 'نسخ اسم المستخدم التجريبي',
+    copyPassLabel: 'نسخ كلمة المرور التجريبية',
     statTotal: 'إجمالي الأنظمة',
     statLive: 'دخول موحد حي',
     statPublic: 'عروض مفتوحة',
@@ -700,6 +706,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setSelected(null)}
+                  aria-label={t.closeModal}
                   className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
                 >
                   <X className="h-5 w-5" />
@@ -740,6 +747,7 @@ export default function App() {
                       </code>
                       <button
                         type="button"
+                        aria-label={t.copyUserLabel}
                         onClick={() =>
                           copyText(
                             selected.authType === 'custom-username'
@@ -763,6 +771,7 @@ export default function App() {
                       </code>
                       <button
                         type="button"
+                        aria-label={t.copyPassLabel}
                         onClick={() => copyText(UNIFIED_DEMO.password, 'modal-pass')}
                         className="text-blue-600 hover:text-blue-800"
                       >
