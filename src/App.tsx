@@ -74,6 +74,8 @@ const UI = {
     closeModal: 'Close details',
     copyUserLabel: 'Copy demo username',
     copyPassLabel: 'Copy demo password',
+    copyTenantLabel: 'Copy tenant slug',
+    tenantLabel: 'Tenant',
     statTotal: 'Total Products',
     statLive: 'Unified Login Demos',
     statPublic: 'Public Showcases',
@@ -113,6 +115,8 @@ const UI = {
     closeModal: 'إغلاق التفاصيل',
     copyUserLabel: 'نسخ اسم المستخدم التجريبي',
     copyPassLabel: 'نسخ كلمة المرور التجريبية',
+    copyTenantLabel: 'نسخ اسم الشركة',
+    tenantLabel: 'الشركة',
     statTotal: 'إجمالي الأنظمة',
     statLive: 'دخول موحد حي',
     statPublic: 'عروض مفتوحة',
@@ -597,7 +601,12 @@ export default function App() {
                           </span>
                           <button
                             type="button"
-                            onClick={() => copyText(UNIFIED_DEMO.email, `card-${product.id}`)}
+                            onClick={() =>
+                              copyText(
+                                product.tenantSlug ?? UNIFIED_DEMO.email,
+                                `card-${product.id}`
+                              )
+                            }
                             className="inline-flex shrink-0 items-center gap-1 rounded-md bg-white px-2 py-0.5 text-[11px] font-semibold text-blue-700 ring-1 ring-slate-200 hover:bg-blue-50"
                           >
                             {copiedKey === `card-${product.id}` ? (
@@ -605,7 +614,9 @@ export default function App() {
                             ) : (
                               <Copy className="h-3 w-3" />
                             )}
-                            {copiedKey === `card-${product.id}` ? t.copied : t.copy}
+                            {copiedKey === `card-${product.id}`
+                              ? t.copied
+                              : product.tenantSlug ?? t.copy}
                           </button>
                         </div>
                       )}
@@ -739,6 +750,28 @@ export default function App() {
                     {t.accessTitle}
                   </div>
                   <div className="mt-2 grid gap-2 sm:grid-cols-2">
+                    {selected.tenantSlug && (
+                      <div className="flex items-center justify-between rounded-lg bg-white px-3 py-2 ring-1 ring-slate-200 sm:col-span-2">
+                        <span className="text-xs text-slate-500">
+                          {t.tenantLabel}:{' '}
+                          <code dir="ltr" className="font-mono font-semibold text-slate-800">
+                            {selected.tenantSlug}
+                          </code>
+                        </span>
+                        <button
+                          type="button"
+                          aria-label={t.copyTenantLabel}
+                          onClick={() => copyText(selected.tenantSlug!, 'modal-tenant')}
+                          className="text-blue-600 hover:text-blue-800"
+                        >
+                          {copiedKey === 'modal-tenant' ? (
+                            <Check className="h-3.5 w-3.5 text-emerald-600" />
+                          ) : (
+                            <Copy className="h-3.5 w-3.5" />
+                          )}
+                        </button>
+                      </div>
+                    )}
                     <div className="flex items-center justify-between rounded-lg bg-white px-3 py-2 ring-1 ring-slate-200">
                       <code dir="ltr" className="truncate font-mono text-xs font-semibold text-slate-800">
                         {selected.authType === 'custom-username'

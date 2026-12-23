@@ -47,6 +47,7 @@ export interface Product {
   highlightsAr: string[];
   authType: 'unified' | 'custom-username' | 'public' | 'guided' | 'paused';
   loginUsername?: string;
+  tenantSlug?: string;
   loginNoteEn?: string;
   loginNoteAr?: string;
 }
@@ -356,8 +357,9 @@ export const PRODUCTS: Product[] = [
       'سجل الدخول باستخدام اسم الشركة (Tenant) "easyoffice" مع بيانات الدخول الموحدة.',
     ],
     authType: 'unified',
-    loginNoteEn: 'Tenant: easyoffice (unified login)',
-    loginNoteAr: 'الشركة: easyoffice (الدخول الموحد)',
+    tenantSlug: 'easyoffice',
+    loginNoteEn: 'Tenant: easyoffice',
+    loginNoteAr: 'الشركة: easyoffice',
   },
   {
     id: 'approve-mgmt',
